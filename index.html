@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>InfluenceNG — Influencer Marketing Agency</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css"/>
+
+<style>
+:root{
+--bg:#060916;
+--card:rgba(255,255,255,.06);
+--cyan:#00f6ff;
+--purple:#7a5cff;
+--text:#ffffff;
+--accent:#00f6ff;
+--btn-shadow:0 0 25px rgba(0,246,255,.4);
+}
+
+body{
+margin:0;
+font-family:Segoe UI, sans-serif;
+background:radial-gradient(circle at top,#0b1130,#040713);
+color:var(--text);
+line-height:1.6;
+}
+
+a{text-decoration:none;color:inherit}
+
+section{padding:50px 20px}
+.container{max-width:1200px;margin:auto}
+
+.glass{
+background:var(--card);
+border-radius:22px;
+padding:30px;
+backdrop-filter:blur(14px);
+box-shadow:0 0 40px rgba(122,92,255,.08);
+}
+
+.title{text-align:center;margin-bottom:30px}
+.title h2{font-size:36px}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:100px 20px;
+background:
+linear-gradient(180deg,rgba(6,9,22,.6),rgba(6,9,22,.95)),
+url('casino-bg.jpg') center/cover no-repeat;
+}
+.hero h1{
+font-size:50px;
+background:linear-gradient(90deg,var(--cyan),var(--purple));
+-webkit-background-clip:text;
+color:transparent;
+}
+.hero p{
+font-size:19px;
+max-width:750px;
+margin:auto;
+opacity:.95;
+margin-top:20px;
+}
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:16px 46px;
+border-radius:50px;
+font-weight:bold;
+background:linear-gradient(90deg,var(--cyan),var(--purple));
+color:#000;
+box-shadow:var(--btn-shadow);
+}
+
+/* LANGUAGE SWITCHER */
+.lang-switch{
+position:absolute;
+top:20px;
+right:20px;
+}
+.lang-switch button{
+margin-left:10px;
+background:var(--card);
+border:none;
+padding:10px 15px;
+border-radius:12px;
+cursor:pointer;
+color:var(--text);
+transition:.3s;
+font-size:16px;
+}
+.lang-switch button:hover{background:var(--accent);color:#000}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+/* SERVICES */
+.service i{
+font-size:36px;
+color:var(--cyan);
+margin-bottom:20px;
+}
+
+/* INFLUENCERS */
+.avatar{
+width:150px;
+height:150px;
+border-radius:50%;
+margin:0 auto 20px;
+background:#111 center/cover;
+border:4px solid transparent;
+background-clip:padding-box;
+box-shadow:0 0 0 3px var(--purple),0 0 30px rgba(122,92,255,.6);
+}
+.socials i{
+margin:10px;
+font-size:20px;
+transition:.25s;
+}
+.socials i:hover{color:var(--cyan)}
+
+/* TRUST */
+.badge{
+font-size:60px;
+color:var(--cyan);
+margin-bottom:20px;
+}
+
+/* CONTACT */
+.contact-icons i{
+font-size:34px;
+margin:20px;
+padding:18px;
+border-radius:50%;
+background:var(--card);
+box-shadow:0 0 25px rgba(0,246,255,.25);
+transition:.25s;
+}
+.contact-icons i:hover{color:var(--cyan)}
+
+/* GRAPH */
+canvas{
+max-width:100%;
+height:280px !important;
+}
+
+/* SWIPER CAROUSEL */
+.swiper {
+width:100%;
+padding:20px 0;
+}
+.swiper-slide{
+background:var(--card);
+border-radius:20px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:18px;
+height:250px;
+background-size:cover;
+background-position:center;
+box-shadow:0 0 30px rgba(0,246,255,.2);
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:35px;
+opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANGUAGE SWITCHER -->
+<div class="lang-switch">
+<button onclick="switchLang('en')">🇬🇧 EN</button>
+<button onclick="switchLang('pt')">🇧🇷 BR</button>
+<button onclick="switchLang('zh')">🇨🇳 CN</button>
+</div>
+
+<!-- HERO -->
+<section>
+<div class="container">
+<h1 id="hero-title">InfluenceNG</h1>
+<p id="hero-text">
+Nigeria is one of the fastest-growing digital markets in the world.
+We help casino, crypto, and financial platforms tap into this market
+using trusted Nigerian influencers who drive real engagement and real users.
+</p>
+<a href="https://wa.me/message/VZOETOH3ENGAN1" target="_blank" class="btn" id="hero-btn">Start a Campaign</a>
+</div>
+</section>
+
+<!-- SWIPEABLE IMAGE CAROUSEL -->
+<section>
+<div class="container">
+<div class="title"><h2>Our Platforms</h2></div>
+<!-- Carousel immediately under heading -->
+<div class="swiper">
+<div class="swiper-wrapper">
+<div class="swiper-slide" style="background-image:url(images/pgimage.jpg)"></div>
+<div class="swiper-slide" style="background-image:url(images/crypto.png)"></div>
+<div class="swiper-slide" style="background-image:url(images/invest.jpg)"></div>
+</div>
+<!-- Navigation -->
+<div class="swiper-button-next"></div>
+<div class="swiper-button-prev"></div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section>
+<div class="container">
+<div class="title"><h2 id="about-title">Who We Are</h2></div>
+<div class="glass">
+<p id="about-text">
+InfluenceNG is a Nigerian influencer marketing agency specializing in high-impact
+promotions for casino platforms, crypto services, and financial products.
+We don’t chase traffic. we deliver visibility, trust, and conversion
+through influencers Nigerians already listen to.
+</p>
+</div>
+</div>
+</section>
+
+<!-- REGISTERED -->
+<section>
+<div class="container">
+<div class="title"><h2 id="trust-title">Registered & Trusted</h2></div>
+<div class="glass" style="text-align:center">
+<div class="badge"><i class="fas fa-shield-check"></i></div>
+<p id="trust-text">
+InfluenceNG is a fully registered Nigerian marketing company.
+We operate transparently and professionally, working with both local
+and international brands that require accountability and trust.
+</p>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section>
+<div class="container">
+<div class="title"><h2 id="services-title">What We Promote</h2></div>
+<div class="grid">
+<div class="glass service">
+<i class="fas fa-dice"></i>
+<h3 id="svc1-title">Casino & Betting Platforms</h3>
+<p id="svc1-text">Influencer-driven campaigns that bring active Nigerian players.</p>
+</div>
+<div class="glass service">
+<i class="fab fa-bitcoin"></i>
+<h3 id="svc2-title">Crypto & Blockchain</h3>
+<p id="svc2-text">Targeted exposure for exchanges, wallets, and Web3 platforms.</p>
+</div>
+<div class="glass service">
+<i class="fas fa-chart-line"></i>
+<h3 id="svc3-title">Financial Services</h3>
+<p id="svc3-text">User acquisition for investment and trading platforms.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOW WE OPERATE -->
+<section>
+<div class="container">
+<div class="title"><h2 id="ops-title">How We Operate</h2></div>
+<div class="grid">
+<div class="glass">
+<h3 id="step1-title">1. Campaign Planning</h3>
+<p id="step1-text">We understand your platform, goals, and target users before launch.</p>
+</div>
+<div class="glass">
+<h3 id="step2-title">2. Influencer Matching</h3>
+<p id="step2-text">We select influencers whose audience aligns perfectly with your product.</p>
+</div>
+<div class="glass">
+<h3 id="step3-title">3. Live Promotions</h3>
+<p id="step3-text">Influencers promote your platform live, building instant trust and urgency.</p>
+</div>
+<div class="glass">
+<h3 id="step4-title">4. Multi-Platform Push</h3>
+<p id="step4-text">Promotion across TikTok, Facebook, WhatsApp channels, and Telegram communities.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TOP INFLUENCERS -->
+<section>
+<div class="container">
+<div class="title"><h2>Our Top Influencers</h2></div>
+<div class="grid">
+<div class="glass" style="text-align:center">
+<div class="avatar" style="background-image:url(images/Peller.webp)"></div>
+<h3>Peller</h3>
+<div class="socials">
+<a href="https://www.instagram.com/peller089?igsh=MTI5NXJpNTB1bGJqZA==" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="https://www.tiktok.com/@realpeller?_r=1&_t=ZS-92FEqGtpwDl" target="_blank"><i class="fab fa-tiktok"></i></a>
+<a href="https://whatsapp.com/channel/0029VaYpKqR3wtbGPT1RzE2h" target="_blank"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+
+<div class="glass" style="text-align:center">
+<div class="avatar" style="background-image:url(images/purplespeedy.webp)"></div>
+<h3>Purplespeedy</h3>
+<div class="socials">
+<a href="https://www.instagram.com/official_purplespeedy_?igsh=MTVjdjcwdzg3cXF4OQ=="><i class="fab fa-instagram"></i></a>
+<a href="https://www.tiktok.com/@purplespeedy?_r=1&_d=em0cf3e5lk8k76&sec_uid=MS4wLjABAAAAeumppugtdlZT6m-TP2bCwsC_VNDYFUtKHgBk6-d0VP9qGBQPtK0OFBKJd73aYzss&share_author_id=6814062608225321990&sharer_language=en&source=h5_t&u_code=f0h91bbie4hfec&item_author_type=2&utm_source=copy&tt_from=copy&enable_checksum=1&utm_medium=ios&share_link_id=AA99D3EE-8731-421E-BD7B-B983D432F9CE&user_id=7577118736315139092&sec_user_id=MS4wLjABAAAAJjelqwe1Bi3lBaR5TyfpD3KAXhwOHSkUNiHN760DIf-suc9UHOh1eyGFFnZ0HF03&social_share_type=5&ug_btm=b6880,b5836&utm_campaign=client_share&share_app_id=1180" target="_blank"><i class="fab fa-tiktok"></i></a>
+<a href="YOUR_WA_LINK"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+
+<div class="glass" style="text-align:center">
+<div class="avatar" style="background-image:url(images/jarvis.webp)"></div>
+<h3>Jarvis</h3>
+<div class="socials">
+<a href="https://www.instagram.com/realjadrolita?igsh=MTQxdHZ0d2tndTBmbw=="><i class="fab fa-instagram"></i></i></a>
+<a href="https://www.tiktok.com/@realjadrolita?_r=1&_t=ZS-92FF32I3z8e"><i class="fab fa-tiktok"></i></a>
+<a href="https://www.whatsapp.com/channel/0029VajVKoS9Gv7aCr3oA613" target="_blank"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PERFORMANCE GRAPH -->
+<section>
+<div class="container">
+<div class="title"><h2 id="perf-title">Promotional Reach</h2></div>
+<div class="glass">
+<canvas id="reachChart"></canvas>
+<p style="text-align:center;opacity:.8;margin-top:10px;">
+Sample campaign performance overview (numbers are indicative)
+</p>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section>
+<div class="container">
+<div class="title"><h2 id="contact-title">Contact Us</h2></div>
+<div class="glass" style="text-align:center">
+<p id="contact-text">
+Ready to promote your platform internationally?
+Let’s discuss your campaign.
+</p>
+<div class="contact-icons">
+<a href="https://wa.me/message/VZOETOH3ENGAN1" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<a href="#"><i class="fab fa-telegram"></i></a>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+© 2025 InfluenceNG — International Influencer Marketing Agency
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+<script>
+// LANGUAGE DATA
+const translations = {
+"pt":{
+"hero-text":"A Nigéria é um dos mercados digitais que mais cresce no mundo. Ajudamos plataformas de cassino, criptomoedas e financeiras a acessarem este mercado usando influenciadores confiáveis que geram engajamento real.",
+"hero-btn":"Iniciar Campanha",
+"about-title":"Quem Somos",
+"about-text":"A InfluenceNG é uma agência nigeriana de marketing de influenciadores especializada em promoções de alto impacto para plataformas de cassino, serviços de criptomoedas e produtos financeiros. Não perseguimos tráfego — entregamos visibilidade, confiança e conversão através de influenciadores locais.",
+"trust-title":"Registrado & Confiável",
+"trust-text":"A InfluenceNG é uma empresa de marketing totalmente registrada na Nigéria. Operamos de forma transparente e profissional, trabalhando com marcas locais e internacionais que exigem responsabilidade e confiança.",
+"services-title":"O Que Promovemos",
+"svc1-title":"Plataformas de Cassino & Apostas",
+"svc1-text":"Campanhas impulsionadas por influenciadores que trazem jogadores ativos nigerianos.",
+"svc2-title":"Cripto & Blockchain",
+"svc2-text":"Exposição direcionada para exchanges, wallets e plataformas Web3.",
+"svc3-title":"Serviços Financeiros",
+"svc3-text":"Aquisição de usuários para plataformas de investimento e trading.",
+"ops-title":"Como Operamos",
+"step1-title":"1. Planejamento de Campanha",
+"step1-text":"Compreendemos sua plataforma, objetivos e usuários antes do lançamento.",
+"step2-title":"2. Seleção de Influenciadores",
+"step2-text":"Selecionamos influenciadores cujo público se alinha perfeitamente ao seu produto.",
+"step3-title":"3. Promoções Ao Vivo",
+"step3-text":"Influenciadores promovem sua plataforma ao vivo, gerando confiança e urgência.",
+"step4-title":"4. Distribuição Multi-Plataforma",
+"step4-text":"Promoção no TikTok, Facebook, canais WhatsApp e comunidades Telegram.",
+"infl-title":"Nossos Principais Influenciadores",
+"perf-title":"Alcance da Promoção",
+"contact-title":"Entre em Contato",
+"contact-text":"Pronto para promover sua plataforma internacionalmente? Vamos discutir sua campanha.",
+"hero-title":"InfluenceNG"
+},
+"zh":{
+"hero-text":"尼日利亚是世界上增长最快的数字市场之一。我们帮助赌场、加密货币和金融平台通过可信赖的尼日利亚影响者进入这一市场，获得真实的互动和用户。",
+"hero-btn":"开始活动",
+"about-title":"关于我们",
+"about-text":"InfluenceNG是一家尼日利亚的影响者营销机构，专注于为赌场平台、加密货币服务和金融产品提供高影响力推广。我们不追求流量——我们通过本地影响者提供可见性、信任和转化。",
+"trust-title":"注册 & 可信",
+"trust-text":"InfluenceNG是一家在尼日利亚完全注册的营销公司。我们透明、专业地运营，与需要责任和信任的本地及国际品牌合作。",
+"services-title":"我们推广的内容",
+"svc1-title":"赌场 & 博彩平台",
+"svc1-text":"通过影响者驱动的活动吸引活跃的尼日利亚玩家。",
+"svc2-title":"加密 & 区块链",
+"svc2-text":"针对交易所、钱包和Web3平台的精准曝光。",
+"svc3-title":"金融服务",
+"svc3-text":"为投资和交易平台获取用户。",
+"ops-title":"我们的运作方式",
+"step1-title":"1. 活动规划",
+"step1-text":"在启动前，我们会了解您的平台、目标和目标用户。",
+"step2-title":"2. 影响者匹配",
+"step2-text":"我们选择受众与您的产品完美契合的影响者。",
+"step3-title":"3. 实时推广",
+"step3-text":"影响者实时推广您的平台，建立即时信任和紧迫感。",
+"step4-title":"4. 多平台推广",
+"step4-text":"在TikTok、Facebook、WhatsApp渠道和Telegram社区进行推广。",
+"infl-title":"我们的顶级影响者",
+"perf-title":"推广覆盖",
+"contact-title":"联系我们",
+"contact-text":"准备在国际上推广您的平台吗？让我们讨论您的活动。",
+"hero-title":"InfluenceNG"
+}
+};
+
+// LANGUAGE SWITCHER FUNCTION
+function switchLang(lang){
+for(const key in translations[lang]){
+  const el = document.getElementById(key);
+  if(el){ el.innerText = translations[lang][key]; }
+}
+}
+
+// CHART
+new Chart(document.getElementById('reachChart'),{
+type:'line',
+data:{
+labels:['Day 1','Day 2','Day 3','Day 4','Day 5'],
+datasets:[{
+label:'Users Reached',
+data:[70000,160000,300000,450000,650000],
+borderColor:'#00f6ff',
+tension:.4
+}]
+},
+options:{
+plugins:{legend:{display:false}},
+scales:{y:{beginAtZero:true}}
+}
+});
+
+// SWIPER
+const swiper = new Swiper('.swiper',{
+loop:true,
+navigation:{nextEl:'.swiper-button-next',prevEl:'.swiper-button-prev'},
+grabCursor:true
+});
+</script>
+
+</body>
+</html>
